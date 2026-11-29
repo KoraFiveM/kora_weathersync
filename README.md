@@ -50,3 +50,13 @@ The legacy server export `qb-weathersync:setBlackout(enabled)` resolves to the s
 - `qb-weathersync:server:setWeather`, `setTime`, `toggleBlackout`, `toggleFreezeTime`, `toggleDynamicWeather` are accepted from server resources and the console only. Client sources are ignored, unlike stock, which allows admins.
 
 Full documentation: see [docs/](docs/index.md).
+
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`.
+3. Add `ensure kora_weathersync` to your `server.cfg`.
+
+## Configuration
+
+Settings live in `shared/config.lua`. Debug output is off by default.
