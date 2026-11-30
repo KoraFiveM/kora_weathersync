@@ -1,6 +1,6 @@
 # kora_weathersync agent guide
 
-`kora_weathersync` is a Kora resource that keeps weather, clock, blackout and environmental effects server-authoritative, publishing one `GlobalState.kora_weathersync` snapshot that clients apply. Layout: `fxmanifest.lua`, `shared/config.lua` (all config), `server/state.lua` (state, setters, exports, events, clock loop), `server/commands.lua` (admin commands), `client/main.lua` (applies state and effects, legacy client events), `locales/en.lua`, `test/` (offline Lua tests) and `tests/` (kora_qa feature files).
+`kora_weathersync` is a Kora resource that keeps weather, clock, blackout and environmental effects server-authoritative, publishing one `GlobalState.kora_weathersync` snapshot that clients apply. Layout: `fxmanifest.lua`, `shared/config.lua` (all config), `server/state.lua` (state, setters, exports, events, clock loop), `server/commands.lua` (admin commands), `client/main.lua` (applies state and effects, legacy client events), `locales/en.lua`, `.workspace/test/` (offline Lua tests) and `tests/` (kora_qa feature files).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

@@ -84,4 +84,4 @@ The permission prefix `kora_core` is only an ACE prefix string (see [Commands](.
 - `server/commands.lua` - admin commands.
 - `client/main.lua` - applies the state, effects and legacy client events.
 - `locales/en.lua` - notification and command texts.
-- `test/` and `tests/` - offline Lua tests and kora_qa feature files.
+- `.workspace/test/` and `tests/` - offline Lua tests and kora_qa feature files.

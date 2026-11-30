@@ -18,14 +18,14 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/client.lua",
-      "test/smoke.lua"
+      ".workspace/test/client.lua",
+      ".workspace/test/smoke.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",
