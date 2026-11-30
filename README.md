@@ -10,10 +10,18 @@
 # kora_weathersync
 
 Server-authoritative weather, time, blackout, and client environmental effects
-for the kora_lib test server. It follows the state-sync approach from
-[QBCore-Remastered/qb-weathersync](https://github.com/QBCore-Remastered/qb-weathersync/),
-but uses a single `GlobalState.kora_weathersync` snapshot so late joiners and
+for the Kora framework. It uses a single `GlobalState.kora_weathersync` snapshot so late joiners and
 resource restarts receive the active world immediately.
+
+## Requirements and installation
+
+Requires `kora_lib`. The normal install path is the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe). Manually: `ensure kora_lib`, then `ensure kora_weathersync`.
+
+Settings live in `shared/config.lua`.
+
+## Features
+
+Server-authoritative weather, clock and blackout with client environmental effects.
 
 ## Commands
 
@@ -42,7 +50,10 @@ weather change (`0` disables it).
 
 The legacy server export `qb-weathersync:setBlackout(enabled)` resolves to the same authoritative setter as the native export, including nil-toggle behavior and GlobalState publication. The provided identity covers this tested export only; other stock events/configuration are separate compatibility contracts.
 
-## QBCore compatibility
+## Compatibility
+
+The resource `provide`s `qb-weathersync`, so scripts written for it keep working.
+
 
 - Server exports under `qb-weathersync`: `nextWeatherStage`, `setWeather`, `setTime`, `setBlackout`, `setTimeFreeze`, `setDynamicWeather`, `getBlackoutState`, `getTimeFreezeState`, `getWeatherState` (upper-case string), `getDynamicWeather`, `getTime`. `setTime` follows stock (numeric strings, hour 24 wraps to 0, minute optional).
 - `qb-weathersync:server:RequestStateSync` replies to the calling client only, at most once per 2 seconds per player. A server-side trigger rebroadcasts to everyone.
@@ -51,12 +62,10 @@ The legacy server export `qb-weathersync:setBlackout(enabled)` resolves to the s
 
 Full documentation: see [docs/](docs/index.md).
 
-## Install
+## Credits
 
-1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
-2. Make sure its dependencies start first: `kora_lib`.
-3. Add `ensure kora_weathersync` to your `server.cfg`.
+The state-sync approach follows [QBCore-Remastered/qb-weathersync](https://github.com/QBCore-Remastered/qb-weathersync/).
 
-## Configuration
+## Licence
 
-Settings live in `shared/config.lua`. Debug output is off by default.
+GPL-3.0, see [LICENSE](LICENSE).
