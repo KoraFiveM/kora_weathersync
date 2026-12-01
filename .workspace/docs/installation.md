@@ -52,13 +52,13 @@ files {
 }
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-qa_feature 'tests/*.feature'
+qa_feature '.workspace/qa/*.feature'
 ```
 
 - `shared_script '@kora_lib/init.lua'` installs the `Kora` namespace before `shared/config.lua` and before any server or client file runs.
 - `server/state.lua` builds the authoritative state, publishes it to `GlobalState.kora_weathersync`, and registers every export and net event. It loads before `server/commands.lua`, which only wires `Kora.commands.add` chat commands onto the functions `state.lua` already defined.
 - `client/main.lua` is the only client file: it reads `GlobalState.kora_weathersync`, listens for state-bag changes and a few compatibility net events, and applies the result with FiveM weather/clock/effect natives.
-- `files { 'locales/*.lua' }` ships the locale texts used for notifications and command replies, and `qa_feature 'tests/*.feature'` registers the kora_qa feature files.
+- `files { 'locales/*.lua' }` ships the locale texts used for notifications and command replies, and `qa_feature '.workspace/qa/*.feature'` registers the kora_qa feature files.
 
 ## Requirements
 
@@ -84,4 +84,4 @@ The permission prefix `kora_core` is only an ACE prefix string (see [Commands](.
 - `server/commands.lua` - admin commands.
 - `client/main.lua` - applies the state, effects and legacy client events.
 - `locales/en.lua` - notification and command texts.
-- `.workspace/test/` and `tests/` - offline Lua tests and kora_qa feature files.
+- `.workspace/test/` and `.workspace/qa/` - offline Lua tests and kora_qa feature files.

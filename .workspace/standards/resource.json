@@ -6,8 +6,8 @@
       "client/main.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
       "server/commands.lua",
+      "server/kora_versioncheck.lua",
       "server/state.lua"
     ],
     "shared": [
@@ -39,7 +39,7 @@
     "txData/*",
     "storage/*",
     "stream/*",
-    "docs/*",
+    ".workspace/docs/*",
     "__pycache__/*",
     "modules/lookup/data/*"
   ],

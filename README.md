@@ -60,7 +60,7 @@ The resource `provide`s `qb-weathersync`, so scripts written for it keep working
 - Client `qb-weathersync:client:DisableSync` / `EnableSync` suspend and resume the local weather and clock override (for interior scripts). `SyncTime(base, offset)` and `SyncWeather(name, blackout)` change the local view only until the next server publish; the freeze flag is ignored.
 - `qb-weathersync:server:setWeather`, `setTime`, `toggleBlackout`, `toggleFreezeTime`, `toggleDynamicWeather` are accepted from server resources and the console only. Client sources are ignored, unlike stock, which allows admins.
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [.workspace/docs/](.workspace/docs/index.md).
 
 ## Credits
 
