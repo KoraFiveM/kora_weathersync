@@ -1,6 +1,6 @@
 # kora_weathersync agent guide
 
-`kora_weathersync` is a Kora resource that keeps weather, clock, blackout and environmental effects server-authoritative, publishing one `GlobalState.kora_weathersync` snapshot that clients apply. Layout: `fxmanifest.lua`, `shared/config.lua` (all config), `server/state.lua` (state, setters, exports, events, clock loop), `server/commands.lua` (admin commands), `client/main.lua` (applies state and effects, legacy client events), `locales/en.lua`, `.workspace/test/` (offline Lua tests) and `.workspace/qa/` (kora_qa feature files).
+`kora_weathersync` is a Kora resource that keeps weather, clock, blackout and environmental effects server-authoritative, publishing one `GlobalState.kora_weathersync` snapshot that clients apply. Layout: `fxmanifest.lua`, `shared/config.lua` (all config), `server/state.lua` (state, setters, exports, events, clock loop), `server/commands.lua` (admin commands), `client/main.lua` (applies state and effects, legacy client events), `locales/en.lua` and `.workspace/test/` (offline Lua tests).
 
 ## Documentation
 

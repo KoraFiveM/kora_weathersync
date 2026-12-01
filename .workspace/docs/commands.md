@@ -142,7 +142,7 @@ Boolean arguments accept `true`, `1`, `on`, `false`, `0` and `off` (case-insensi
 ## `/freezeweather` semantics
 
 
-The argument sets the **dynamic weather** flag, not a freeze flag: `/freezeweather true` turns dynamic weather **on**, and `/freezeweather false` turns it off (weather stops cycling). Running it without an argument toggles the flag. This is the opposite of what the command name suggests and of the wording in `.workspace/qa/checklist-core-and-libraries.feature`; the docs follow the code.
+The argument sets the **dynamic weather** flag, not a freeze flag: `/freezeweather true` turns dynamic weather **on**, and `/freezeweather false` turns it off (weather stops cycling). Running it without an argument toggles the flag. This is the opposite of what the command name suggests; the docs follow the code.
 
 ## Permissions
 
