@@ -11,14 +11,20 @@ RegisterNetEvent('kora_weathersync:client:notify', function(type_, key, ...)
 end)
 
 local function level(weatherType, key, value, minimum, maximum, fallback)
-    if value == nil then return fallback end
+    if value == nil then
+        return fallback
+    end
     value = tonumber(value)
     if not Kora.util.isFiniteNumber(value) then
-        Kora.logging.warn('config.weather_effect_invalid', 'Weather effect setting must be a finite number; using fallback', {
-            weatherType = weatherType,
-            key = key,
-            fallback = fallback,
-        })
+        Kora.logging.warn(
+            'config.weather_effect_invalid',
+            'Weather effect setting must be a finite number; using fallback',
+            {
+                weatherType = weatherType,
+                key = key,
+                fallback = fallback,
+            }
+        )
         return fallback
     end
     return Kora.util.clamp(value, minimum, maximum)
@@ -70,11 +76,15 @@ local function persistWeather(weatherType)
 end
 
 local function applyState(state, blendWeather)
-    if type(state) ~= 'table' or type(state.weather) ~= 'string' then return end
+    if type(state) ~= 'table' or type(state.weather) ~= 'string' then
+        return
+    end
 
     local previousState = currentState
     currentState = state
-    if syncSuspended then return end
+    if syncSuspended then
+        return
+    end
     applyLevels(state)
 
     if previousState == nil then
@@ -91,7 +101,9 @@ local function applyState(state, blendWeather)
 end
 
 AddStateBagChangeHandler('kora_weathersync', nil, function(_, _, value)
-    if value == nil then return end
+    if value == nil then
+        return
+    end
     applyState(value, currentState ~= nil)
 end)
 
@@ -112,21 +124,29 @@ RegisterNetEvent('qb-weathersync:client:EnableSync', function()
     syncSuspended = false
     local state = currentState
     currentState = nil
-    if state then applyState(state, false) end
+    if state then
+        applyState(state, false)
+    end
     TriggerServerEvent('qb-weathersync:server:RequestStateSync')
 end)
 
 local function copyOf(state)
     local copy = {}
-    for key, value in pairs(state) do copy[key] = value end
+    for key, value in pairs(state) do
+        copy[key] = value
+    end
     return copy
 end
 
 RegisterNetEvent('qb-weathersync:client:SyncTime', function(base, offset)
     base, offset = tonumber(base), tonumber(offset)
-    if not currentState or not base or not offset then return end
+    if not currentState or not base or not offset then
+        return
+    end
     local total = base + offset
-    if total ~= total or total == math.huge or total == -math.huge then return end
+    if total ~= total or total == math.huge or total == -math.huge then
+        return
+    end
     local state = copyOf(currentState)
     state.hour = math.floor((total / 60) % 24)
     state.minute = math.floor(total % 60)
@@ -134,7 +154,9 @@ RegisterNetEvent('qb-weathersync:client:SyncTime', function(base, offset)
 end)
 
 RegisterNetEvent('qb-weathersync:client:SyncWeather', function(weatherType, blackout)
-    if not currentState or type(weatherType) ~= 'string' then return end
+    if not currentState or type(weatherType) ~= 'string' then
+        return
+    end
     weatherType = weatherType:upper()
     local known = false
     for _, configured in ipairs(Config.weatherTypes) do
@@ -143,10 +165,14 @@ RegisterNetEvent('qb-weathersync:client:SyncWeather', function(weatherType, blac
             break
         end
     end
-    if not known then return end
+    if not known then
+        return
+    end
     local state = copyOf(currentState)
     state.weather = weatherType
-    if blackout ~= nil then state.blackout = blackout == true end
+    if blackout ~= nil then
+        state.blackout = blackout == true
+    end
     transitionRevision = -1
     applyState(state, true)
 end)
@@ -158,7 +184,9 @@ end)
 CreateThread(function()
     while currentState == nil do
         local state = GlobalState.kora_weathersync
-        if state then applyState(state, false) end
+        if state then
+            applyState(state, false)
+        end
         Wait(1000)
     end
 
@@ -171,7 +199,9 @@ CreateThread(function()
 end)
 
 AddEventHandler('onClientResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() then return end
+    if resource ~= GetCurrentResourceName() then
+        return
+    end
     NetworkClearClockTimeOverride()
     ClearOverrideWeather()
     ClearWeatherTypePersist()

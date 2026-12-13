@@ -11,8 +11,21 @@ Config.blackoutAffectsVehicles = false -- whether blackout also turns off vehicl
 Config.weatherTransitionSeconds = 15.0 -- client-side blend duration between weather types
 
 Config.weatherTypes = {
-    'EXTRASUNNY', 'CLEAR', 'NEUTRAL', 'SMOG', 'FOGGY', 'OVERCAST', 'CLOUDS', 'CLEARING',
-    'RAIN', 'THUNDER', 'SNOW', 'BLIZZARD', 'SNOWLIGHT', 'XMAS', 'HALLOWEEN',
+    'EXTRASUNNY',
+    'CLEAR',
+    'NEUTRAL',
+    'SMOG',
+    'FOGGY',
+    'OVERCAST',
+    'CLOUDS',
+    'CLEARING',
+    'RAIN',
+    'THUNDER',
+    'SNOW',
+    'BLIZZARD',
+    'SNOWLIGHT',
+    'XMAS',
+    'HALLOWEEN',
 }
 
 -- Possible next states for dynamic weather.  A weather type absent from this
